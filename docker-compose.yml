@@ -1,0 +1,50 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-mintnote}
+      MYSQL_USER: ${DB_USERNAME:-mintnote}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-mintnote_local_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-mintnote_local_root_password}
+      TZ: Asia/Tokyo
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  app:
+    build:
+      context: .
+      target: app
+    restart: unless-stopped
+    volumes:
+      - ./.env:/var/www/html/.env
+      - app_storage:/var/www/html/storage
+    networks: [frontend, private]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  nginx:
+    build:
+      context: .
+      target: web
+    restart: unless-stopped
+    ports: ["127.0.0.1:8081:80"]
+    networks: [frontend]
+    depends_on:
+      app: {condition: service_healthy}
+volumes:
+  mysql_data:
+  app_storage:
+networks:
+  frontend:
+  private:
+    internal: true

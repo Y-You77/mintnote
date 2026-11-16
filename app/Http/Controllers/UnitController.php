@@ -1,0 +1,28 @@
+<?php
+namespace App\Http\Controllers;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+class UnitController extends Controller {
+ public function store(Request $request):RedirectResponse {
+  $data=$request->validate([
+   'field_id'=>['required','integer',Rule::exists('fields','id')->where('user_id',$request->user()->id)],
+   'name'=>['required','string','max:100'],
+  ]);
+  $duplicate=$request->user()->units()->where('field_id',$data['field_id'])->where('name',$data['name'])->exists();
+  if ($duplicate) return back()->withErrors(['name'=>'同じ分野に同名の単元があります。'])->withInput();
+  $request->user()->units()->create($data);
+  return back()->with('success','単元を追加しました。');
+ }
+ public function update(Request $request,int $unit):RedirectResponse {
+  $unit=$request->user()->units()->findOrFail($unit);
+  $data=$request->validate(['name'=>['required','string','max:100',Rule::unique('units','name')->where('field_id',$unit->field_id)->ignore($unit->id)]]);
+  $unit->update($data);
+  return back()->with('success','単元名を更新しました。');
+ }
+ public function destroy(Request $request,int $unit):RedirectResponse {
+  $unit=$request->user()->units()->findOrFail($unit);
+  $unit->delete();
+  return back()->with('success','単元を削除しました。登録済みの単語は残ります。');
+ }
+}
