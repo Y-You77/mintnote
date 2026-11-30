@@ -1,4 +1,4 @@
-FROM php:8.3.36-fpm-bookworm AS app
+FROM php:8.3.37-fpm-bookworm AS app
 RUN apt-get update && apt-get install -y --no-install-recommends libzip-dev libicu-dev libonig-dev libsqlite3-dev unzip git \
     && docker-php-ext-install pdo_mysql pdo_sqlite mbstring zip intl bcmath opcache \
     && rm -rf /var/lib/apt/lists/*
