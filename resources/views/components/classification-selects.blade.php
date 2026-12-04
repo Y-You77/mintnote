@@ -1,3 +1,4 @@
+{{-- 分野に対応する単元をJavaScriptで絞り込むための選択欄を表示する。 --}}
 <div class="two-col" data-classification>
  <div class="form-group"><label class="field-label" for="field_id">分野</label>
   <select class="input select" id="field_id" name="field_id" data-field-select>

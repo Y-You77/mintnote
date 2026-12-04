@@ -3,6 +3,7 @@
 @section('content')
  <div class="guest-heading"><div class="mini-label">WELCOME BACK ✳</div><h2>おかえりなさい。</h2><p>あなたのことばのノートを開きましょう。</p></div>
  @if($errors->any())<div class="notice error">{{ $errors->first() }}</div>@endif
+ {{-- ログイン情報を認証ルートへ送る。 --}}
  <form method="POST" action="{{ route('login.attempt') }}" class="guest-form">@csrf
   <label class="field-label" for="email">メールアドレス</label><input required autofocus class="input" type="email" id="email" name="email" autocomplete="email" value="{{ old('email') }}" placeholder="hello@example.com">
   <label class="field-label" for="password">パスワード</label><input required class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="8文字以上">

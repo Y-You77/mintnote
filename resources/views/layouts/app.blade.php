@@ -35,6 +35,7 @@
    <main class="main-content">
     @if(session('success'))<div class="notice success" role="status"><span>✓</span>{{ session('success') }}</div>@endif
     @if($errors->any())<div class="notice error" role="alert"><span>!</span><div><strong>入力内容を確認してください。</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>@endif
+    {{-- 各画面の本文を共通レイアウトに差し込む。 --}}
     @yield('content')
    </main>
    <footer class="main-footer">MINTNOTE <span>·</span> LITTLE STEPS, BIG KNOWLEDGE.</footer>

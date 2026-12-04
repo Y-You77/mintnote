@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title','分野・単元の管理')
 @section('breadcrumb','分野・単元')
+{{-- 分野と単元の登録・編集フォームを表示する。 --}}
 @section('content')
 <div class="page-heading"><div><div class="eyebrow">ORGANIZE YOUR KNOWLEDGE</div><h1>分野と単元を整理しよう<span class="headline-period">.</span></h1><p>「ネットワーク → ルーティング」のように整理すると、復習したい単語が見つかりやすくなります。</p></div></div>
 <div class="taxonomy-layout">

@@ -8,6 +8,7 @@
 @else
  <div class="study-workspace"><div class="study-info"><span class="study-label">STUDY SESSION</span><span class="study-progress">カード <strong data-card-count>1 / {{ $words->count() }}</strong></span></div><div class="progress-track"><div class="progress-fill" data-progress style="width: {{ round(100 / $words->count(),2) }}%"></div></div>
  <div data-study-deck>
+ {{-- 単語ごとに、問題と最初は非表示の答えを用意する。 --}}
  @foreach($words as $index=>$word)
  <div class="study-slide" data-slide {{ $index>0 ? 'hidden' : '' }}>
   <div class="flashcard"><div class="flashcard-header"><span class="card-left-meta">{{ $word->field->name ?? '分類なし' }} @if($word->unit) / {{ $word->unit->name }} @endif</span><span class="level-badge level-{{ $word->mastery }}">{{ [1=>'まだ知らない',2=>'学習中',3=>'理解できた'][$word->mastery] }}</span></div>

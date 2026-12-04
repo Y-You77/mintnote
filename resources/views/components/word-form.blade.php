@@ -5,6 +5,7 @@
  <div class="form-group"><div class="field-row"><label class="field-label" for="meaning">意味・定義</label><span class="optional-tag">あとから入力OK</span></div>
   <textarea class="input textarea" name="meaning" id="meaning" rows="5" placeholder="今は空欄でも大丈夫。理解したときに書き足しましょう。">{{ old('meaning',$word->meaning??'') }}</textarea>
  </div>
+ {{-- 分野と単元の共通フォームに現在の選択を渡す。 --}}
  @include('components.classification-selects',['selectedField'=>$word->field_id??'','selectedUnit'=>$word->unit_id??''])
  <div class="form-group"><label class="field-label" for="mastery">習熟度</label>
   <div class="mastery-picker">

@@ -1,34 +1,39 @@
 'use strict';
-// Unit choices depend on the selected field. All restrictions are also validated on the server.
-for (const container of document.querySelectorAll('[data-classification]')) {
-  const field = container.querySelector('[data-field-select]');
-  const unit = container.querySelector('[data-unit-select]');
-  if (!field || !unit) continue;
-  const update = () => {
+
+// 分野を変更したら、その分野に属する単元だけを選択できるようにする。
+function connectClassificationSelects(field, unit) {
+  if (!field || !unit) return;
+
+  function refreshOptions() {
     for (const option of unit.options) {
-      const valid = !option.dataset.field || option.dataset.field === field.value;
-      option.hidden = !valid;
-      option.disabled = !valid;
+      // 空の選択肢は、どの分野でも利用できる。
+      const available = !option.dataset.field || option.dataset.field === field.value;
+      option.hidden = !available;
+      option.disabled = !available;
     }
-    if (unit.selectedOptions.length && unit.selectedOptions[0].disabled) unit.value = '';
-  };
-  field.addEventListener('change', update);
-  update();
+
+    // 選択中の単元が対象外になったら、単元の選択を解除する。
+    if (unit.selectedOptions[0]?.disabled) unit.value = '';
+  }
+
+  field.addEventListener('change', refreshOptions);
+  refreshOptions();
 }
-const filterField = document.querySelector('[data-filter-field]');
-const filterUnit = document.querySelector('[data-filter-unit]');
-if (filterField && filterUnit) {
-  const update = () => {
-    for (const option of filterUnit.options) {
-      const valid = !option.dataset.field || option.dataset.field === filterField.value;
-      option.hidden = !valid;
-      option.disabled = !valid;
-    }
-    if (filterUnit.selectedOptions.length && filterUnit.selectedOptions[0].disabled) filterUnit.value = '';
-  };
-  filterField.addEventListener('change', update);
-  update();
+
+// 編集フォームでは、同じフォーム内の分野と単元を組み合わせる。
+for (const container of document.querySelectorAll('[data-classification]')) {
+  connectClassificationSelects(
+    container.querySelector('[data-field-select]'),
+    container.querySelector('[data-unit-select]')
+  );
 }
+
+// 一覧の検索フォームにも同じ絞り込みを適用する。
+connectClassificationSelects(
+  document.querySelector('[data-filter-field]'),
+  document.querySelector('[data-filter-unit]')
+);
+
 const deck = document.querySelector('[data-study-deck]');
 if (deck) {
   const slides = [...deck.querySelectorAll('[data-slide]')];
@@ -37,13 +42,16 @@ if (deck) {
   const counter = document.querySelector('[data-card-count]');
   const bar = document.querySelector('[data-progress]');
   let current = 0;
-  const render = () => {
+  // 現在のカードに合わせて表示・移動ボタン・進捗を更新する。
+  function render() {
     slides.forEach((slide, i) => slide.hidden = i !== current);
     prev.disabled = current === 0;
     next.disabled = current === slides.length - 1;
     counter.textContent = `${current + 1} / ${slides.length}`;
     bar.style.width = `${(current + 1) * 100 / slides.length}%`;
-  };
+  }
+
+  // 答えを開いたカードにだけ、意味と習熟度のボタンを表示する。
   slides.forEach(slide => {
     const reveal = slide.querySelector('[data-reveal]');
     reveal?.addEventListener('click', () => {
@@ -52,7 +60,17 @@ if (deck) {
       reveal.hidden = true;
     });
   });
-  prev?.addEventListener('click', () => { if (current > 0) { current--; render(); } });
-  next?.addEventListener('click', () => { if (current < slides.length - 1) { current++; render(); } });
+  prev?.addEventListener('click', () => {
+    if (current > 0) {
+      current--;
+      render();
+    }
+  });
+  next?.addEventListener('click', () => {
+    if (current < slides.length - 1) {
+      current++;
+      render();
+    }
+  });
   render();
 }

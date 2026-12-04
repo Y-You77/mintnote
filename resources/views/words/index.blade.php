@@ -7,6 +7,7 @@
  <a href="{{ route('words.create') }}" class="btn btn-primary hero-action">＋ 単語を追加</a>
  <div class="hero-decoration" aria-hidden="true"><span class="decor-circle">✳</span><span class="decor-small">✦</span></div>
 </div>
+{{-- ログイン中のユーザーの単語数を集計別に表示する。 --}}
 <div class="stats-grid">
  <a href="{{ route('words.index') }}" class="stat-card stat-total"><div class="stat-upper"><span>すべての単語</span><span class="stat-icon">▦</span></div><div class="stat-number">{{ $stats['all'] }}<small>語</small></div><div class="stat-desc">あなたの知識のストック</div></a>
  <a href="{{ route('words.index',['missing'=>1]) }}" class="stat-card stat-missing"><div class="stat-upper"><span>意味を待っている</span><span class="stat-icon">✎</span></div><div class="stat-number">{{ $stats['undefined'] }}<small>語</small></div><div class="stat-desc">あとから書き足せばOK</div></a>
@@ -15,6 +16,7 @@
 <div class="section-toolbar"><div><div class="eyebrow tiny-eyebrow">WORD COLLECTION</div><h2>単語ライブラリ <span class="count-chip">{{ $words->total() }}</span></h2></div><a class="text-link" href="{{ route('fields.index') }}">分野・単元を管理 →</a></div>
 <div class="content-layout">
  <div class="content-primary">
+  {{-- 検索語と絞り込み条件を一覧のURLへ送る。 --}}
   <form action="{{ route('words.index') }}" method="GET" class="filter-panel">
    <div class="search-row"><div class="search-input"><span class="search-symbol">⌕</span><input name="q" value="{{ request('q') }}" placeholder="単語・意味・メモを検索" aria-label="単語を検索"></div><button class="btn btn-dark" type="submit">検索する →</button></div>
    <div class="filter-row">
@@ -28,6 +30,7 @@
   </form>
   @if($words->isEmpty())<div class="empty-state"><div class="empty-art">✳</div><h3>まだ、ここには言葉がありません。</h3><p>思いついた言葉をひとつ登録して、<br>あなただけの知識の庭を育てましょう。</p><a class="btn btn-primary" href="{{ route('words.create') }}">＋ 最初の単語を登録する</a></div>
   @else<div class="word-list">
+   {{-- 取得した1ページ分の単語を順番に表示する。 --}}
    @foreach($words as $word)
     <a class="word-item" href="{{ route('words.show',$word) }}">
      <span class="word-initial shade-{{ $word->field->color??'mint' }}">{{ mb_strtoupper(mb_substr($word->term,0,1)) }}</span>

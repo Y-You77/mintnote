@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title','単語を追加')
 @section('breadcrumb','新しい単語')
+{{-- 単語登録画面の本文を組み立てる。 --}}
 @section('content')
 <div class="page-heading"><div><a href="{{ route('words.index') }}" class="backlink">← ライブラリに戻る</a><div class="eyebrow">ADD TO YOUR NOTEBOOK</div><h1>新しい単語をメモする<span class="headline-period">.</span></h1><p>意味が分からなくても、単語だけの登録で大丈夫。</p></div></div>
 <div class="editor-layout"><section class="editor-card"><div class="editor-card-top"><span class="editor-step">01 / WRITE A WORD</span><span class="subtle-marker">✳</span></div><form method="POST" action="{{ route('words.store') }}">@csrf @include('components.word-form')<div class="editor-actions"><a href="{{ route('words.index') }}" class="btn btn-ghost">キャンセル</a><button type="submit" class="btn btn-primary">ノートに保存する →</button></div></form></section>
