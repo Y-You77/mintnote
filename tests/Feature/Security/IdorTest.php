@@ -22,7 +22,10 @@ class IdorTest extends TestCase
         $this->patch(route('words.mastery', $word), ['mastery' => 3])->assertNotFound();
         $this->delete(route('words.destroy', $word))->assertNotFound();
         $this->get(route('words.index'))->assertDontSee('SECRET-WORD')->assertDontSee('PRIVATE-MEANING');
-        $this->get(route('words.index', ['q' => 'SECRET-WORD']))->assertDontSee('SECRET-WORD');
+        // 検索語そのものは検索フォームに表示されるため、検索結果に他人の単語が含まれないことを検証する。
+        $this->get(route('words.index', ['q' => 'SECRET-WORD']))
+            ->assertOk()
+            ->assertViewHas('words', fn ($words) => $words->total() === 0);
         $this->get(route('study.index'))->assertDontSee('SECRET-WORD');
         $this->assertDatabaseHas('words', ['id' => $word->id, 'term' => 'SECRET-WORD', 'mastery' => 1]);
     }

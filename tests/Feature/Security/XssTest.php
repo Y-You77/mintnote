@@ -41,7 +41,13 @@ class XssTest extends TestCase
         ])->assertRedirect(route('words.show', $word));
         $details = $this->get(route('words.show', $word));
         $this->assertHtmlEscaped($details, self::TITLE);
-        $this->assertStringContainsString('<title>' . e(self::TITLE) . ' · Mintnote</title>', $details->getContent());
+        // タイトル文字列のエスケープ表現を限定せず、HTML上でtitleが壊れていないことを確認する。
+        $html = $details->getContent();
+        $this->assertSame(1, preg_match('~<title>(.*?)</title>~s', $html, $titleMatches));
+        $this->assertSame(
+            self::TITLE . ' · Mintnote',
+            html_entity_decode($titleMatches[1], ENT_QUOTES | ENT_HTML5, 'UTF-8')
+        );
     }
 
     public function test_field_and_unit_names_are_escaped_everywhere_they_are_shown(): void

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', e($word->term))
+@section('title'){{ $word->term }}@endsection
 @section('breadcrumb','単語の詳細')
 @section('content')
 <div class="page-heading"><div><a href="{{ route('words.index') }}" class="backlink">← ライブラリに戻る</a><div class="eyebrow">WORD DETAIL / {{ str_pad((string)$word->id,4,'0',STR_PAD_LEFT) }}</div><h1 class="word-display-title">{{ $word->term }}<span class="headline-period">.</span></h1><div class="detail-metadata"><span class="level-badge level-{{ $word->mastery }}">{{ [1=>'まだ知らない',2=>'学習中',3=>'理解できた'][$word->mastery] }}</span>@if($word->field)<span class="field-tag shade-{{ $word->field->color }}">{{ $word->field->name }}</span>@endif @if($word->unit)<span>{{ $word->unit->name }}</span>@endif<span>登録日 {{ $word->created_at->format('Y.m.d') }}</span></div></div></div>
