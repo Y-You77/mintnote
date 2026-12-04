@@ -12,6 +12,17 @@ class WordController extends Controller
 {
     public function index(Request $request): View
     {
+        // GETパラメータも信用せず、配列注入・異常な型・予期しない長さを検証する。
+        // ソート用のカラム名は従来どおりコード側の固定候補から選ぶ。
+        $request->validate([
+            'q' => ['nullable', 'string', 'max:200'],
+            'field' => ['nullable', 'integer', 'min:1'],
+            'unit' => ['nullable', 'integer', 'min:1'],
+            'mastery' => ['nullable', Rule::in(['1', '2', '3'])],
+            'missing' => ['nullable', Rule::in(['1'])],
+            'sort' => ['nullable', Rule::in(['newest', 'oldest', 'az', 'mastery'])],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
         $user = $request->user();
 
         // ログイン中のユーザーが登録した分野と単元を取得する。
@@ -32,7 +43,7 @@ class WordController extends Controller
 
         // 単語・意味・メモのいずれかに検索語を含むものを残す。
         $search = trim((string) $request->query('q', ''));
-        if ($search) {
+        if ($search !== '') {
             $query->where(function ($wordsQuery) use ($search) {
                 $wordsQuery->where('term', 'like', '%' . $search . '%')
                     ->orWhere('meaning', 'like', '%' . $search . '%')
