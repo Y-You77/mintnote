@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// 単元（例：ルーティング）を表し、所属分野との関連を管理する。
 class Unit extends Model
 {
     // 一括登録・更新を許可する項目を指定する。

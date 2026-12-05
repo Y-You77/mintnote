@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
+// ログインユーザーを表す。各データはこのモデルのリレーションで本人に絞る。
 class User extends Authenticatable
 {
     use HasFactory;

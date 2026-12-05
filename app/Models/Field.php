@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+// 分野（例：ネットワーク）を表し、単元や単語との関連を管理する。
 class Field extends Model
 {
     // 一括登録・更新を許可する項目を指定する。

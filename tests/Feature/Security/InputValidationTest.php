@@ -7,10 +7,12 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /** Invalid types, bounds, unauthorized selections, duplicates and malformed query parameters. */
+// 【セキュリティ】不正な形式・範囲・IDを入力しても安全に拒否する。
 class InputValidationTest extends TestCase
 {
     use RefreshDatabase;
 
+    // 単語の作成・更新で不正な形式や長さを拒否する。
     public function test_word_creation_and_update_reject_invalid_values(): void
     {
         $user = User::factory()->create();
@@ -38,6 +40,7 @@ class InputValidationTest extends TestCase
         $this->assertDatabaseHas('words', ['id' => $word->id, 'mastery' => 1]);
     }
 
+    // 分野・単元の重複や不正な入力を拒否する。
     public function test_field_and_unit_validation_and_duplicate_constraints(): void
     {
         $user = User::factory()->create();
@@ -64,6 +67,7 @@ class InputValidationTest extends TestCase
         $this->assertDatabaseHas('units', ['id' => $unit->id, 'name' => 'Chapter']);
     }
 
+    // 検索パラメータに配列や不正な型を渡しても処理できる。
     public function test_search_rejects_array_values_and_unsafe_filter_types(): void
     {
         $user = User::factory()->create();
@@ -76,6 +80,7 @@ class InputValidationTest extends TestCase
         $this->get(route('words.index', ['page' => -2]))->assertSessionHasErrors('page');
     }
 
+    // 認証情報やURLのIDに不正な形式を指定して拒否される。
     public function test_registration_login_and_route_identifiers_reject_invalid_formats(): void
     {
         $this->post(route('register.store'), [

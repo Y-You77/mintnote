@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+// 学習する単語・意味・習熟度と、所有ユーザー／分類の関連を管理する。
 class Word extends Model
 {
     // 一括登録・更新を許可する項目を指定する。

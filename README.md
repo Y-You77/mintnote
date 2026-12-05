@@ -100,3 +100,10 @@ mintnote/
 - 分野削除時も単語は削除されず、分類の参照が `NULL` になります。
 - 詳細フォームでの分類連動はJSで表示制御。**サーバー側でも一致を検証**します。
 - デザインは、明るいミント・水色を中心としたノート型。フロントエンドの外部CDNは不要です。
+
+## 8. コードを学習・追跡するためのガイド
+
+[docs/CODE_READING_GUIDE.md](docs/CODE_READING_GUIDE.md) を参照してください。
+URLからController、Model、Blade、Docker設定まで、どのファイルを順に読むべきかを整理しています。
+
+`tests/Feature/Functional/` は正常な操作、`tests/Feature/Security/` は不正操作への対策を検証するテストです。

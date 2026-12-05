@@ -10,6 +10,7 @@ use Illuminate\View\View;
 
 class WordController extends Controller
 {
+    // GET /words: 本人の単語を集計し、検索・絞り込みして一覧表示する。
     public function index(Request $request): View
     {
         // GETパラメータも信用せず、配列注入・異常な型・予期しない長さを検証する。
@@ -79,6 +80,7 @@ class WordController extends Controller
         return view('words.index', compact('words', 'fields', 'stats'));
     }
 
+    // GET /words/new: 新規登録フォームを表示する。
     public function create(Request $request): View
     {
         // 登録フォームで選べる分野と単元を、本人のデータから取得する。
@@ -87,6 +89,7 @@ class WordController extends Controller
         return view('words.create', compact('fields'));
     }
 
+    // POST /words: 入力を検証し本人の単語として登録する。
     public function store(Request $request): RedirectResponse
     {
         // 入力を検証して、ログイン中のユーザーの単語として保存する。
@@ -94,6 +97,7 @@ class WordController extends Controller
         return redirect()->route('words.show', $word)->with('success', '「' . $word->term . '」をノートに追加しました。');
     }
 
+    // GET /words/{word}: 本人の単語の詳細・編集画面を表示する。
     public function show(Request $request, int $word): View
     {
         // 本人の単語から対象を探し、見つからなければ404を返す。
@@ -104,6 +108,7 @@ class WordController extends Controller
         return view('words.show', compact('word', 'fields'));
     }
 
+    // PUT /words/{word}: 本人の単語を更新する。
     public function update(Request $request, int $word): RedirectResponse
     {
         // 本人の単語から対象を探し、見つからなければ404を返す。
@@ -114,6 +119,7 @@ class WordController extends Controller
         return redirect()->route('words.show', $word)->with('success', '単語を更新しました。');
     }
 
+    // PATCH /words/{word}/mastery: 習熟度だけを変更する。
     public function mastery(Request $request, int $word): RedirectResponse
     {
         // 本人の単語から対象を探し、見つからなければ404を返す。
@@ -125,6 +131,7 @@ class WordController extends Controller
         return back()->with('success', '習熟度を更新しました。');
     }
 
+    // DELETE /words/{word}: 本人の単語を削除する。
     public function destroy(Request $request, int $word): RedirectResponse
     {
         // 本人の単語から対象を探し、見つからなければ404を返す。

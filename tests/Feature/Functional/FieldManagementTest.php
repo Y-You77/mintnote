@@ -6,10 +6,12 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+// 【機能】分野の作成・編集・削除と単語データへの影響。
 class FieldManagementTest extends TestCase
 {
     use RefreshDatabase;
 
+    // 分野を削除しても登録済み単語が消えないことを確認する。
     public function test_fields_can_be_created_updated_and_deleted_without_deleting_words(): void
     {
         $user = User::factory()->create();

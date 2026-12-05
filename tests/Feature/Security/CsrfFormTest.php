@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 /** CSRF form markup and route setup, NOT a simulated attack: Laravel disables CSRF in tests. */
+// 【セキュリティ】フォームのトークンとCSRF関連ミドルウェアの設定を確認。実際の攻撃拒否は対象外。
 class CsrfFormTest extends TestCase
 {
     use RefreshDatabase;
@@ -24,6 +25,7 @@ class CsrfFormTest extends TestCase
         $this->assertGreaterThan(0, $postForms, 'Expected at least one POST form on this screen.');
     }
 
+    // HTML上のPOSTフォームにCSRFトークンがあるか確認する。
     public function test_every_post_form_in_guest_and_private_pages_contains_csrf_token(): void
     {
         foreach (['login', 'register'] as $page) {
@@ -41,6 +43,7 @@ class CsrfFormTest extends TestCase
         $this->assertEveryPostFormHasToken($this->get(route('words.show', $word))->assertOk()->getContent());
     }
 
+    // 更新系ルートとCSRFミドルウェアの設定を確認する。
     public function test_all_mutating_named_routes_use_web_middleware_without_explicit_csrf_exception(): void
     {
         $routes = [

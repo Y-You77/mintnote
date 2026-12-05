@@ -8,12 +8,14 @@ use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /** SQLi: auth, search, all creation/update and URL identifiers. */
+// 【セキュリティ】SQL風入力が命令として実行されず、ユーザーのデータ分離を破らない。
 class SqlInjectionTest extends TestCase
 {
     use RefreshDatabase;
 
     private const PAYLOAD = "' OR '1'='1' #";
 
+    // SQL風の文字列でログインをすり抜けられないことを確認する。
     public function test_login_and_registration_input_does_not_bypass_authentication(): void
     {
         $user = User::factory()->create(['email' => 'safe@example.test']);
@@ -34,6 +36,7 @@ class SqlInjectionTest extends TestCase
         $this->assertDatabaseHas('users', ['name' => self::PAYLOAD]);
     }
 
+    // 検索にSQL風文字列を渡しても他人の単語を取得しない。
     public function test_search_uses_bound_values_and_cannot_escape_user_scope(): void
     {
         $alice = User::factory()->create();
@@ -51,6 +54,7 @@ class SqlInjectionTest extends TestCase
         }), 'The search must bind the input as data, not interpolate it into SQL.');
     }
 
+    // 単語・分野・単元の登録と更新でSQL風入力をデータ扱いする。
     public function test_injection_strings_in_word_field_and_unit_create_update_are_plain_data(): void
     {
         $user = User::factory()->create();
@@ -72,6 +76,7 @@ class SqlInjectionTest extends TestCase
         $this->assertDatabaseHas('words', ['id' => $word->id, 'term' => 'Updated ' . self::PAYLOAD]);
     }
 
+    // 検索条件やURLのIDにSQL構文を混ぜても条件が壊れない。
     public function test_sql_looking_query_parameters_and_route_ids_do_not_change_query_structure(): void
     {
         $user = User::factory()->create();
@@ -85,6 +90,7 @@ class SqlInjectionTest extends TestCase
         $this->get(route('words.index'))->assertOk()->assertSee('SAFE');
     }
 
+    // 危険なSQL直接実行APIが追加されていないか静的に点検する。
     public function test_sql_execution_sinks_remain_in_safe_eloquent_path(): void
     {
         $root = dirname(__DIR__, 3) . '/app/Http';

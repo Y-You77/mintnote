@@ -1,17 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd" bootstrap="vendor/autoload.php" colors="true">
- <testsuites>
-  <testsuite name="Functional"><directory>tests/Feature/Functional</directory></testsuite>
-  <testsuite name="Security"><directory>tests/Feature/Security</directory></testsuite>
- </testsuites>
- <php>
-  <env name="APP_ENV" value="testing" force="true"/>
-  <env name="APP_DEBUG" value="true" force="true"/>
-  <env name="DB_CONNECTION" value="sqlite" force="true"/>
-  <env name="DB_DATABASE" value=":memory:" force="true"/>
-  <env name="CACHE_STORE" value="array" force="true"/>
-  <env name="SESSION_DRIVER" value="array" force="true"/>
-  <env name="QUEUE_CONNECTION" value="sync" force="true"/>
-  <env name="MAIL_MAILER" value="array" force="true"/>
- </php>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true">
+    <testsuites>
+        <!-- 正常操作を検証するテスト -->
+        <testsuite name="Functional">
+            <directory>tests/Feature/Functional</directory>
+        </testsuite>
+        <!-- 不正な操作・入力を拒否するテスト -->
+        <testsuite name="Security">
+            <directory>tests/Feature/Security</directory>
+        </testsuite>
+    </testsuites>
+
+    <!-- 本番MySQLに影響させないため、テスト専用のSQLiteメモリDBと設定を使用する。 -->
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_DEBUG" value="true" force="true"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="MAIL_MAILER" value="array" force="true"/>
+    </php>
 </phpunit>

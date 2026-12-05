@@ -1,5 +1,8 @@
 'use strict';
 
+// HTMLのdata-*属性を目印にして画面の要素を取得する。
+// CSSは見た目、JavaScriptは選択欄や復習カードの動きを担当する。
+
 // 分野を変更したら、その分野に属する単元だけを選択できるようにする。
 function connectClassificationSelects(field, unit) {
   if (!field || !unit) return;
@@ -34,6 +37,7 @@ connectClassificationSelects(
   document.querySelector('[data-filter-unit]')
 );
 
+// 復習画面にいるときだけカード切り替え処理を有効にする。
 const deck = document.querySelector('[data-study-deck]');
 if (deck) {
   const slides = [...deck.querySelectorAll('[data-slide]')];
@@ -41,6 +45,7 @@ if (deck) {
   const next = document.querySelector('[data-next]');
   const counter = document.querySelector('[data-card-count]');
   const bar = document.querySelector('[data-progress]');
+  // 先頭のカードを0番として、現在表示している位置を保持する。
   let current = 0;
   // 現在のカードに合わせて表示・移動ボタン・進捗を更新する。
   function render() {

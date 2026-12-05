@@ -6,10 +6,12 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+// 【機能】検索、絞り込み、復習カードの表示。
 class SearchAndStudyTest extends TestCase
 {
     use RefreshDatabase;
 
+    // 検索・絞り込み・学習画面の表示結果を確認する。
     public function test_word_search_filters_and_study_cards(): void
     {
         $user = User::factory()->create();

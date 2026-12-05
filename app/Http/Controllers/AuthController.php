@@ -11,16 +11,19 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
+    // GET /login: ログインフォームを表示する。
     public function loginForm(): View
     {
         return view('auth.login');
     }
 
+    // GET /register: 新規登録フォームを表示する。
     public function registerForm(): View
     {
         return view('auth.register');
     }
 
+    // POST /login: 認証後にセッションを更新して移動する。
     public function login(Request $request): RedirectResponse
     {
         // メールアドレスとパスワードの入力形式を確認する。
@@ -38,6 +41,7 @@ class AuthController extends Controller
         return redirect()->intended(route('words.index'));
     }
 
+    // POST /register: 入力検証後にアカウントを作成してログインする。
     public function register(Request $request): RedirectResponse
     {
         // フォームから受け取った値を、以下のルールで検証する。
@@ -56,6 +60,7 @@ class AuthController extends Controller
         return redirect()->route('words.index')->with('success', 'Mintnoteへようこそ！まずは単語を1つ登録してみましょう。');
     }
 
+    // POST /logout: ログイン状態と古いセッション情報を破棄する。
     public function logout(Request $request): RedirectResponse
     {
         // 現在のユーザーをログアウトさせる。

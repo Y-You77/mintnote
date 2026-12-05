@@ -7,9 +7,10 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
+// 単語の作成と更新で共通利用する入力値検証。
 class WordData
 {
-
+    // 許可した項目だけを返すため、意図しない列の書き換えも防ぐ。
     public static function validated(Request $request): array
     {
         $userId = $request->user()->id;

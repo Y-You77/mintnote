@@ -8,10 +8,12 @@ use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /** Hashing, password validation, safe identity serialization and failed-auth behavior. */
+// 【セキュリティ】パスワード保存形式、登録入力、認証エラーの扱い。
 class CredentialSecurityTest extends TestCase
 {
     use RefreshDatabase;
 
+    // 保存されたパスワードがハッシュで、配列変換時に隠れることを確認する。
     public function test_password_is_hashed_and_hidden_from_serialized_user(): void
     {
         $password = 'sample-passphrase-123';
@@ -26,6 +28,7 @@ class CredentialSecurityTest extends TestCase
         $this->assertArrayNotHasKey('remember_token', $user->toArray());
     }
 
+    // 弱いパスワード、確認不一致、重複登録を拒否する。
     public function test_registration_rejects_weak_unconfirmed_and_duplicate_passwords(): void
     {
         User::factory()->create(['email' => 'exists@example.test']);
@@ -43,6 +46,7 @@ class CredentialSecurityTest extends TestCase
         $this->assertDatabaseMissing('users', ['email' => 'new@example.test']);
     }
 
+    // 誤った認証情報を拒否し、機密情報を表示しない。
     public function test_wrong_credentials_are_rejected_without_revealing_password_or_account_details(): void
     {
         $user = User::factory()->create(['email' => 'known@example.test']);

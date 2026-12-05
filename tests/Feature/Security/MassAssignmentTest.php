@@ -7,10 +7,12 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /** Unexpected user_id/id/role attributes must not change ownership or privileged fields. */
+// 【セキュリティ】user_idなど許可していない列の書き換えを防ぐ。
 class MassAssignmentTest extends TestCase
 {
     use RefreshDatabase;
 
+    // 登録で意図しない管理属性を上書きさせない。
     public function test_extra_attributes_cannot_change_new_registration_identity_fields(): void
     {
         $this->post(route('register.store'), [
@@ -23,6 +25,7 @@ class MassAssignmentTest extends TestCase
         $this->assertNull($user->remember_token);
     }
 
+    // 単語登録・更新・習熟度変更で所有者IDを変えさせない。
     public function test_word_create_update_and_mastery_ignore_privileged_fields(): void
     {
         $alice = User::factory()->create();
@@ -41,6 +44,7 @@ class MassAssignmentTest extends TestCase
         $this->assertDatabaseHas('words', ['id' => $word->id, 'user_id' => $bob->id, 'term' => 'SAFE2', 'mastery' => 2]);
     }
 
+    // 分野・単元で所有者IDや親分野を不正変更させない。
     public function test_field_and_unit_create_update_ignore_user_id_and_field_reassignment(): void
     {
         $alice = User::factory()->create();

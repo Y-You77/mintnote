@@ -7,10 +7,12 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /** Every protected HTTP route must refuse unauthenticated requests. */
+// 【セキュリティ】認証が必要なすべてのルートで未ログイン操作を拒否する。
 class AuthenticationAccessTest extends TestCase
 {
     use RefreshDatabase;
 
+    // ルートが追加された場合、認証テストの対象漏れを検出する。
     public function test_private_route_inventory_has_no_untested_new_endpoint(): void
     {
         $covered = [
@@ -30,6 +32,7 @@ class AuthenticationAccessTest extends TestCase
         $this->assertSame($covered, $actual, 'An auth-protected route was added/removed: review the security tests.');
     }
 
+    // 未ログイン時に保護対象のGET画面を閲覧できないことを確認する。
     public function test_all_protected_get_routes_redirect_guests(): void
     {
         $owner = User::factory()->create();
@@ -41,6 +44,7 @@ class AuthenticationAccessTest extends TestCase
         $this->get('/')->assertRedirect('/words'); // Root redirect is public, words itself is guarded.
     }
 
+    // 未ログインでPOST等を送ってもDBが変更されないことを確認する。
     public function test_all_protected_writing_routes_reject_guests_without_mutation(): void
     {
         $owner = User::factory()->create();
@@ -69,6 +73,7 @@ class AuthenticationAccessTest extends TestCase
         $this->assertDatabaseMissing('words', ['term' => 'ILLEGAL']);
     }
 
+    // ログイン中はゲスト用の登録・ログイン画面へ戻さない。
     public function test_authenticated_users_do_not_reenter_guest_login_and_registration_pages(): void
     {
         $user = User::factory()->create();

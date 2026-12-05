@@ -6,10 +6,12 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+// 【機能】単語の登録・編集・習熟度・削除・簡易登録。
 class WordManagementTest extends TestCase
 {
     use RefreshDatabase;
 
+    // 単語のCRUDと習熟度変更の正常系を確認する。
     public function test_create_edit_mastery_and_delete_word(): void
     {
         $user = User::factory()->create();
@@ -33,6 +35,7 @@ class WordManagementTest extends TestCase
         $this->assertDatabaseMissing('words', ['id' => $word->id]);
     }
 
+    // 簡易登録で意味や習熟度の既定値が使われるか確認する。
     public function test_quick_registration_uses_default_values(): void
     {
         $user = User::factory()->create();

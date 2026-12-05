@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /** XSS: every user-editable value, every actual display context, and risky Blade/JS sinks. */
+// 【セキュリティ】ユーザー入力をHTMLとして実行させず、表示先でエスケープする。
 class XssTest extends TestCase
 {
     use RefreshDatabase;
@@ -19,6 +20,7 @@ class XssTest extends TestCase
         $response->assertOk()->assertSee(e($payload), false)->assertDontSee($payload, false);
     }
 
+    // 単語・意味・メモ・タイトル等でHTMLエスケープを確認する。
     public function test_word_text_is_escaped_in_list_detail_form_study_title_and_flash_message(): void
     {
         $user = User::factory()->create();
@@ -50,6 +52,7 @@ class XssTest extends TestCase
         );
     }
 
+    // 分野・単元の表示箇所でHTMLエスケープを確認する。
     public function test_field_and_unit_names_are_escaped_everywhere_they_are_shown(): void
     {
         $user = User::factory()->create();
@@ -63,6 +66,7 @@ class XssTest extends TestCase
         $this->assertHtmlEscaped($this->get(route('words.show', $word)), self::HTML);
     }
 
+    // ユーザー名と検索語の再表示を安全に扱う。
     public function test_profile_name_and_reflected_search_are_escaped(): void
     {
         $user = User::factory()->create(['name' => self::HTML]);
@@ -71,6 +75,7 @@ class XssTest extends TestCase
         $this->assertHtmlEscaped($this->get(route('words.index', ['q' => self::HTML])), self::HTML);
     }
 
+    // 入力エラー後の再表示と通知文のHTMLエスケープを確認する。
     public function test_reflected_old_input_and_status_messages_are_escaped(): void
     {
         $this->withSession(['_old_input' => ['email' => self::HTML, 'name' => self::HTML]])
@@ -83,6 +88,7 @@ class XssTest extends TestCase
         $this->assertHtmlEscaped($this->withSession(['_old_input' => ['term' => self::HTML]])->get(route('words.create')), self::HTML);
     }
 
+    // HTML生出力や危険なDOM書き換えの追加を検出する。
     public function test_dynamic_blade_and_javascript_avoid_unescaped_html_sinks(): void
     {
         $views = dirname(__DIR__, 3) . '/resources/views';

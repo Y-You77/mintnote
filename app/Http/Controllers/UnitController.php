@@ -8,6 +8,7 @@ use Illuminate\Validation\Rule;
 
 class UnitController extends Controller
 {
+    // POST /units: 選択した分野に単元を追加する。
     public function store(Request $request): RedirectResponse
     {
         // フォームから受け取った値を、以下のルールで検証する。
@@ -28,6 +29,7 @@ class UnitController extends Controller
         return back()->with('success', '単元を追加しました。');
     }
 
+    // PUT /units/{unit}: 本人の単元名を変更する。
     public function update(Request $request, int $unit): RedirectResponse
     {
         // 本人が所有する単元だけを操作対象にする。
@@ -44,6 +46,7 @@ class UnitController extends Controller
         return back()->with('success', '単元名を更新しました。');
     }
 
+    // DELETE /units/{unit}: 本人の単元を削除する。
     public function destroy(Request $request, int $unit): RedirectResponse
     {
         // 本人が所有する単元だけを操作対象にする。

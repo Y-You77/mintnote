@@ -7,10 +7,12 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /** IDOR: ownership scope on all object identifiers, including indirect references. */
+// 【セキュリティ】他人の単語・分野・単元を読み書きできないことを確認。
 class IdorTest extends TestCase
 {
     use RefreshDatabase;
 
+    // 別ユーザーの単語への閲覧・更新・習熟度変更・削除を拒否する。
     public function test_other_users_word_cannot_be_read_changed_mastered_or_deleted(): void
     {
         $owner = User::factory()->create();
@@ -30,6 +32,7 @@ class IdorTest extends TestCase
         $this->assertDatabaseHas('words', ['id' => $word->id, 'term' => 'SECRET-WORD', 'mastery' => 1]);
     }
 
+    // 他人の分野・単元の閲覧・更新・削除を拒否する。
     public function test_other_users_field_and_units_cannot_be_listed_updated_or_deleted(): void
     {
         $owner = User::factory()->create();
@@ -45,6 +48,7 @@ class IdorTest extends TestCase
         $this->assertDatabaseHas('units', ['id' => $unit->id, 'name' => 'PRIVATE-UNIT']);
     }
 
+    // 別ユーザーの分類IDを自分の単語に指定できないことを確認する。
     public function test_other_users_field_and_unit_ids_cannot_be_attached_to_new_or_existing_words(): void
     {
         $owner = User::factory()->create();
@@ -64,6 +68,7 @@ class IdorTest extends TestCase
         $this->assertDatabaseMissing('units', ['name' => 'ATTACH']);
     }
 
+    // 自分の単元でも、所属しない分野への付け替えを拒否する。
     public function test_unit_cannot_be_assigned_to_a_different_field_even_of_same_user(): void
     {
         $user = User::factory()->create();

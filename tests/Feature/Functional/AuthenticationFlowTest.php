@@ -5,10 +5,12 @@ namespace Tests\Feature\Functional;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+// 【機能】アカウント登録・ログアウト・再ログインの一連の流れ。
 class AuthenticationFlowTest extends TestCase
 {
     use RefreshDatabase;
 
+    // 登録→ログアウト→ログインの基本操作を確認する。
     public function test_register_logout_and_login_work_normally(): void
     {
         $this->post(route('register.store'), [
