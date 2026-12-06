@@ -1,0 +1,19 @@
+# Mintnote / AWS本番用の差分設定。
+# docker-compose.ymlと組み合わせて使用する（単体では起動しない）。
+# DB・Laravel・Nginxの基本構成、ネットワーク、ボリュームは共通設定を引き継ぐ。
+services:
+  app:
+    build:
+      target: app-prod  # Dockerfileの本番用ステージを選ぶ
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+
+  db:
+    environment:
+      # 本番では固定パスワードへのフォールバックを禁止する。
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+
+# Nginxのポートは現状の127.0.0.1:8081を引き継ぐ。
+# AWSでのHTTPS終端方式が決まってから、公開ポートを別途設定する。
